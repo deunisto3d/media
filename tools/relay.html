@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+(async()=>{const q=new URLSearchParams(location.hash.slice(1));const f=q.get('f');if(!f)return;
+const b=await (await fetch('/media/'+f)).blob();
+const msg={kind:'dn3d',name:f.split('/').pop(),blob:b};
+if(window.opener)window.opener.postMessage(msg,'*');
+if(window.parent&&window.parent!==window)window.parent.postMessage(msg,'*');
+document.body.textContent='sent '+b.size;})();
+</script>
